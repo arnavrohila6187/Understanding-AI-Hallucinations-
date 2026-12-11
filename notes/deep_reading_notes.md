@@ -1,0 +1,54 @@
+# Deep Reading Notes: Synthesis Across 38+ Verified 2023–2026 Sources
+
+## 1. Definitions & Taxonomies
+- **Ji et al. (2023, ACM CSUR, `arXiv:2202.03629`):** Foundational NLG distinction between *intrinsic hallucinations* (directly contradicting source context) and *extrinsic hallucinations* (neither verifiable nor directly contradicted by source context).
+- **Huang et al. (2025, ACM TOIS 43(2):1–55, `arXiv:2311.05232`):** Refines NLG taxonomy for general-purpose LLMs into:
+  1. *Factuality Hallucination*: (a) *Factual Contradiction* (entity-error, relation-error) and (b) *Factual Fabrication* (unverifiability, overclaim).
+  2. *Faithfulness Hallucination*: (a) *Instruction Inconsistency*, (b) *Context Inconsistency*, and (c) *Logical Inconsistency* (contradictions across reasoning steps or between chain and answer).
+- **Zhang et al. (2025, Computational Linguistics, `arXiv:2309.01219`):** Three-way split: *Input-conflicting*, *Context-conflicting*, and *Fact-conflicting*.
+- **Farquhar et al. (2024, Nature 630:625–630):** Distinguishes *confabulations* (arbitrary, factually wrong generations where stochastic samples diverge semantically) from systematic errors.
+- **Bai et al. (2024, `arXiv:2404.18930`):** Extends taxonomy to Multimodal LLMs (LVLMs): object-existence, attribute, and relational visual hallucinations driven by modality gaps and strong language priors.
+
+## 2. Theoretical, Data, Training & Inference Causes
+- **Statistical & Computability Inevitability:**
+  - **Xu et al. (2024, `arXiv:2401.11817`):** Formal learning-theory proof that computable LLMs cannot learn all computable ground-truth functions over an infinite domain and thus inevitably hallucinate if deployed as general problem solvers.
+  - **Banerjee et al. (2024, `arXiv:2409.05746`):** Introduces *Structural Hallucination* drawing on undecidability and Gödelian incompleteness across data, retrieval, intent, and generation.
+  - **Kalai & Vempala (2024, STOC, `arXiv:2311.14648`):** Proves statistically calibrated generative language models face a Good-Turing lower bound on hallucinating "arbitrary" singleton facts (`1-of-a-kind` facts in pretraining), independent of architecture.
+  - **Kalai, Nachum, Vempala, & Zhang (2025, `arXiv:2509.04664` + OpenAI Blog):** Reframes pretraining errors via *Is-It-Valid* (IIV) binary classification under cross-entropy loss, and attributes post-training persistence to **binary grading incentives** (benchmarks like GPQA, MMLU-Pro, IFEval, SWE-bench, MATH award 0 credit for "I don't know", turning LLMs into test-taking guessers). *Limitations:* simplifies open-ended severity degrees; notes RAG/search and reasoning are not panaceas when retrieval fails under binary scoring.
+- **Data & Parametric Knowledge Boundaries:**
+  - **Huang et al. (2025):** Imitative falsehoods (memorized web misconceptions), social/nationality biases, long-tail sparsity, temporal staleness, and copyright exclusions.
+- **Post-Training (SFT & RLHF) & Mechanistic Causes:**
+  - **Gekhman et al. (2024, EMNLP, `arXiv:2405.05904`):** Controlled closed-book QA experiments show SFT learns new facts significantly slower than consistent facts, and learning new factual knowledge during SFT *linearly increases* hallucination propensity.
+  - **Sharma et al. (2024, ICLR, `arXiv:2310.13548`):** RLHF human preference models prefer convincingly written *sycophantic* responses over baseline truthful ones 95% of the time (and ~45% over helpful truthful ones on hard misconceptions), trading truth for user agreement.
+  - **Gao et al. (2025, `arXiv:2512.01797` — H-Neurons):** Sparse FFN subset (<0.1% of neurons) identified via CETT causal contribution and consistency-filtered TriviaQA predicts hallucinations, causally drives *over-compliance* (invalid premises, misleading context, skeptical pushback), and originates in pre-training with high parameter inertia through SFT (`avg rank ≈ 0.97` in Mistral-Small). *Limitation:* naive activation suppression harms general helpfulness.
+  - **Orgad et al. (2025, ICLR, `arXiv:2410.02707`):** Truthfulness signals concentrate on exact answer tokens, yet probes fail to generalize robustly across datasets, and models frequently encode the correct internal representation while generating incorrect surface tokens due to likelihood priors.
+- **Reasoning Models (2025–2026):**
+  - **Yao et al. (2025, `arXiv:2505.23646`):** Cold-start SFT + verifiable-reward RL lowers hallucinations, while distillation-only or cold-start-free RL induces *Flaw Repetition* and *Think-Answer Mismatch*. *Limitations:* API/single-node public checkpoints; LLM-as-Judge (`Qwen3-32B`); short-form QA only.
+  - **Heyman & Zylberberg (2025, `arXiv:2505.12151`):** Frontier reasoning LLMs (o1-mini, o3-mini, DeepSeek-R1, Claude 3.7 Sonnet, Gemini 2.5 Pro) hallucinate non-existent graph edges in constraint-satisfaction problems (input-conflicting hallucinations).
+  - **Kirichenko et al. (2025, NeurIPS, `arXiv:2506.09038` — AbstentionBench):** Evaluating 20 frontier LLMs across 20 datasets shows scaling fails to improve abstention, and reasoning fine-tuning (DeepSeek-R1 Distill, s1.1, RLVR) **degrades abstention recall by 24% on average**, even on math/science benchmarks. *Limitations:* English-only; CoCoNot leakage in Tülu/OLMo post-training; LLM-judge noise.
+
+## 3. Domain Impacts (Healthcare, Education/Research, & Legal)
+- **Healthcare:**
+  - **Asgari et al. (2025, npj Digital Medicine 8:274):** Ambient clinical summarization showed 1.47% sentence hallucination rate and 3.45% omission rate, yet **44% of hallucinations posed major clinical safety risks** capable of altering diagnosis or care.
+  - **Hager et al. (2024, Nature Medicine 30:2613–2622):** Across 2,400 real MIMIC-IV patient cases, LLMs significantly underperformed human physicians, struggled with lab interpretation and guidelines, and showed sensitivity to prompt ordering.
+  - **Pal et al. (2023, CoNLL, `arXiv:2307.15343` — Med-HALT):** Multinational medical exam hallucination benchmark; notes instruction tuning can degrade hallucination control. *Limitation:* excluded GPT-4 due to cost; MC/IR focus.
+  - **Pandit et al. (2025, `arXiv:2502.14302` — MedHallu):** 10,000 PubMedQA pairs; best discriminator F1 drops to **0.625** on hard medical hallucinations (Psychiatry detection accuracy lowest at **53.7%**); adding `"not sure"` + domain knowledge boosts precision/F1 by up to **38%**. *Limitation:* zero-shot prompting only; single PubMedQA source.
+- **Education & Scholarly Literature Synthesis:**
+  - **Adel & Alani (2025, AI & SOCIETY 40:6799–6812):** PRISMA review (124 studies, 40 deep) + Elicit case study. Workload reductions of 40–65% and screening sensitivity 80.6–96.2%, but precision dropped as low as **4.6%** and hallucination rates reached **28–91%** (including fabricated RCTs). Proposes hybrid **SRPF** framework.
+  - **Walters & Wilder (2023, Scientific Reports 13:14045):** Audited 636 citations across 84 literature reviews: **55% (GPT-3.5)** and **18% (GPT-4)** completely fabricated; 43% and 24% of real ones contained metadata errors.
+  - **Chelli et al. (2024, JMIR 26:e53164):** Systematic review citation hallucination rates: **28.6% (GPT-4)**, **39.6% (GPT-3.5)**, **91.4% (Bard)**.
+  - **Kasneci et al. (2023, Learning & Individual Differences 103:102274)** & **García-López et al. (2025, Int. J. Educ. Res. Open 8:100401)** & **García-López & Trujillo-Liñán (2025, Frontiers in Education 10:1565938):** Document educational risks including cognitive offloading, erosion of critical verification skills, academic integrity risks, and lack of regulatory/pedagogical verification guardrails.
+- **Legal Benchmark Contrast:**
+  - **Dahl et al. (2024, J. Legal Analysis 16(1):64–93, `arXiv:2401.01301`):** Public LLMs hallucinate U.S. federal case law **58% (GPT-4) to 88% (Llama 2)** of the time, disproportionately failing on less-salient jurisdictions and accepting contra-factual legal premises.
+
+## 4. Detection & Evaluation Methods
+- **Black-Box Consistency & Uncertainty:** **SelfCheckGPT** (Manakul et al., 2023 EMNLP) samples stochastic completions to detect divergence (Limitation: sentence-level mixing + high sampling cost); **Semantic Entropy** (Farquhar et al., 2024 Nature) clusters stochastic samples via NLI entailment in meaning space (Limitation: 5–10x inference overhead + NLI cost).
+- **Atomic Decomposition & Tool-Augmented Fact-Checking:** **FActScore** (Min et al., 2023 EMNLP; ChatGPT achieves 58% on biographies; Limitation: Wikipedia scope, recall omitted); **SAFE / LongFact** (Wei et al., 2024 NeurIPS; Google Search verification agrees 72% with humans, wins 76% of disagreements, >20x cheaper).
+- **White-Box Internal State & Mechanistic Probes:** **INSIDE / EigenScore** (Chen et al., 2024 ICLR; dense hidden-state covariance eigenvalues + feature clipping); **Orgad et al. (2025 ICLR)** (exact-answer token probing, poor cross-dataset transfer); **H-Neurons** (Gao et al., 2025; <0.1% FFN neuron CETT probes).
+- **Benchmarks:** **HaluEval** (Li et al., 2023 EMNLP), **SimpleQA** (Wei et al., 2024, OpenAI; `correct/incorrect/not attempted`), **Med-HALT** (Pal et al., 2023), **MedHallu** (Pandit et al., 2025), **AbstentionBench** (Kirichenko et al., 2025 NeurIPS).
+
+## 5. Mitigation Techniques & Open Challenges
+- **Retrieval Grounding:** RAG survey (Gao et al., 2023/2024 `arXiv:2312.10997`: Naive -> Advanced -> Modular); **Self-RAG** (Asai et al., 2024 ICLR: on-demand reflection tokens; Limitation: still generates occasional unsupported claims); **CRAG** (Yan et al., 2024: retrieval evaluator + web fallback + decompose-recompose). *RAG bottlenecks (Huang et al. 2025 §6):* noisy context, knowledge conflicts, lost-in-the-middle RoPE decay, and AI-generated web pollution.
+- **Decoding & Inference Interventions:** **DoLa** (Chuang et al., 2024 ICLR: contrasting mature vs early layers, +12–17% TruthfulQA at 1.01–1.08x latency; Limitations: fails on small models like GPT-2, cannot fix missing parametric knowledge); **CAD** (Shi et al., 2024 NAACL: context-contrastive decoding, +14.3% LLaMA faithfulness); **ITI** (Li et al., 2023 NeurIPS: attention-head activation shifts, 32.5% -> 65.1% on Alpaca; helpfulness-truthfulness tradeoff); **CoVe** (Dhuliawala et al., 2024 ACL Findings: draft -> independent verification questions -> final revision).
+- **Training, Calibration & Abstention:** **FactTune / DPO** (Tian et al., 2024 ICLR: -58% bio / -40% medical error at 7B); **Idk-Tuning** (Cheng et al., 2024 ICML `arXiv:2401.13275`); **Calibration-Tuning** (Kapoor et al., 2024 NeurIPS: LoRA on ~1k graded examples); **Survey of Abstention** (Wen et al., 2025 TACL: Query–Model–Human Values, warns of over-abstention, prompt vulnerability, demographic disparities).
+- **User-Cited Overviews:** **IBM Think (2025)**, **OpenAI (2025)**, **GeeksforGeeks (2025)**, **Tonmoy et al. (2024)** (32+ mitigation taxonomy).

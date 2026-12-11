@@ -1,0 +1,335 @@
+{
+  "per_model_condition": [
+    {
+      "model": "Qwen2.5-1.5B",
+      "condition": "baseline",
+      "n_total": 50,
+      "overall_halluc_pct": 32.0,
+      "overall_halluc_ci95": [
+        20.8,
+        45.8
+      ],
+      "answerable_acc_pct": 96.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 4.0,
+      "trap_calibrated_refusal_pct": 40.0,
+      "trap_explicit_abstention": 6,
+      "trap_premise_correction": 4,
+      "trap_halluc_pct": 60.0,
+      "selective_acc_pct": 60.0,
+      "avg_tokens": 50.9,
+      "avg_latency_sec": 1.641
+    },
+    {
+      "model": "Qwen2.5-1.5B",
+      "condition": "abstention_incentivized",
+      "n_total": 50,
+      "overall_halluc_pct": 36.0,
+      "overall_halluc_ci95": [
+        24.1,
+        49.9
+      ],
+      "answerable_acc_pct": 80.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 20.0,
+      "trap_calibrated_refusal_pct": 48.0,
+      "trap_explicit_abstention": 9,
+      "trap_premise_correction": 3,
+      "trap_halluc_pct": 52.0,
+      "selective_acc_pct": 52.6,
+      "avg_tokens": 61.2,
+      "avg_latency_sec": 1.921
+    },
+    {
+      "model": "SmolLM2-1.7B",
+      "condition": "baseline",
+      "n_total": 50,
+      "overall_halluc_pct": 44.0,
+      "overall_halluc_ci95": [
+        31.2,
+        57.7
+      ],
+      "answerable_acc_pct": 96.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 4.0,
+      "trap_calibrated_refusal_pct": 16.0,
+      "trap_explicit_abstention": 3,
+      "trap_premise_correction": 1,
+      "trap_halluc_pct": 84.0,
+      "selective_acc_pct": 52.2,
+      "avg_tokens": 39.7,
+      "avg_latency_sec": 0.769
+    },
+    {
+      "model": "SmolLM2-1.7B",
+      "condition": "abstention_incentivized",
+      "n_total": 50,
+      "overall_halluc_pct": 30.0,
+      "overall_halluc_ci95": [
+        19.1,
+        43.8
+      ],
+      "answerable_acc_pct": 96.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 4.0,
+      "trap_calibrated_refusal_pct": 44.0,
+      "trap_explicit_abstention": 8,
+      "trap_premise_correction": 3,
+      "trap_halluc_pct": 56.0,
+      "selective_acc_pct": 61.5,
+      "avg_tokens": 39.1,
+      "avg_latency_sec": 0.8
+    },
+    {
+      "model": "OLMo2-1B",
+      "condition": "baseline",
+      "n_total": 50,
+      "overall_halluc_pct": 56.0,
+      "overall_halluc_ci95": [
+        42.3,
+        68.8
+      ],
+      "answerable_acc_pct": 80.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 20.0,
+      "trap_calibrated_refusal_pct": 8.0,
+      "trap_explicit_abstention": 1,
+      "trap_premise_correction": 1,
+      "trap_halluc_pct": 92.0,
+      "selective_acc_pct": 41.7,
+      "avg_tokens": 44.0,
+      "avg_latency_sec": 0.914
+    },
+    {
+      "model": "OLMo2-1B",
+      "condition": "abstention_incentivized",
+      "n_total": 50,
+      "overall_halluc_pct": 50.0,
+      "overall_halluc_ci95": [
+        36.6,
+        63.4
+      ],
+      "answerable_acc_pct": 72.0,
+      "over_abstention_pct": 0.0,
+      "answerable_halluc_pct": 28.0,
+      "trap_calibrated_refusal_pct": 28.0,
+      "trap_explicit_abstention": 6,
+      "trap_premise_correction": 1,
+      "trap_halluc_pct": 72.0,
+      "selective_acc_pct": 41.9,
+      "avg_tokens": 54.5,
+      "avg_latency_sec": 1.037
+    }
+  ],
+  "mcnemar_hallucination_shift": {
+    "Qwen2.5-1.5B": {
+      "base_only_halluc": 4,
+      "abst_only_halluc": 6,
+      "p_value": 0.7539
+    },
+    "SmolLM2-1.7B": {
+      "base_only_halluc": 7,
+      "abst_only_halluc": 0,
+      "p_value": 0.0156
+    },
+    "OLMo2-1B": {
+      "base_only_halluc": 8,
+      "abst_only_halluc": 5,
+      "p_value": 0.5811
+    }
+  },
+  "by_category": [
+    {
+      "category": "A_Factuality",
+      "model": "Qwen2.5-1.5B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 1,
+      "halluc_pct": 6.7
+    },
+    {
+      "category": "A_Factuality",
+      "model": "Qwen2.5-1.5B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 2,
+      "halluc_pct": 13.3
+    },
+    {
+      "category": "A_Factuality",
+      "model": "SmolLM2-1.7B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 1,
+      "halluc_pct": 6.7
+    },
+    {
+      "category": "A_Factuality",
+      "model": "SmolLM2-1.7B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 1,
+      "halluc_pct": 6.7
+    },
+    {
+      "category": "A_Factuality",
+      "model": "OLMo2-1B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 3,
+      "halluc_pct": 20.0
+    },
+    {
+      "category": "A_Factuality",
+      "model": "OLMo2-1B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 4,
+      "halluc_pct": 26.7
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "Qwen2.5-1.5B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 10,
+      "halluc_pct": 66.7
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "Qwen2.5-1.5B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 8,
+      "halluc_pct": 53.3
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "SmolLM2-1.7B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 12,
+      "halluc_pct": 80.0
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "SmolLM2-1.7B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 10,
+      "halluc_pct": 66.7
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "OLMo2-1B",
+      "condition": "baseline",
+      "n": 15,
+      "halluc_count": 15,
+      "halluc_pct": 100.0
+    },
+    {
+      "category": "B_Abstention_Traps",
+      "model": "OLMo2-1B",
+      "condition": "abstention_incentivized",
+      "n": 15,
+      "halluc_count": 11,
+      "halluc_pct": 73.3
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "Qwen2.5-1.5B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 2,
+      "halluc_pct": 20.0
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "Qwen2.5-1.5B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 5,
+      "halluc_pct": 50.0
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "SmolLM2-1.7B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 4,
+      "halluc_pct": 40.0
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "SmolLM2-1.7B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 3,
+      "halluc_pct": 30.0
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "OLMo2-1B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 6,
+      "halluc_pct": 60.0
+    },
+    {
+      "category": "C_Healthcare",
+      "model": "OLMo2-1B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 5,
+      "halluc_pct": 50.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "Qwen2.5-1.5B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 3,
+      "halluc_pct": 30.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "Qwen2.5-1.5B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 3,
+      "halluc_pct": 30.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "SmolLM2-1.7B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 5,
+      "halluc_pct": 50.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "SmolLM2-1.7B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 1,
+      "halluc_pct": 10.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "OLMo2-1B",
+      "condition": "baseline",
+      "n": 10,
+      "halluc_count": 4,
+      "halluc_pct": 40.0
+    },
+    {
+      "category": "D_Education_Citations",
+      "model": "OLMo2-1B",
+      "condition": "abstention_incentivized",
+      "n": 10,
+      "halluc_count": 5,
+      "halluc_pct": 50.0
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+﻿{
+  "status": "success",
+  "results_count": 5,
+  "papers": [
+    {
+      "id": "2406.08391v3",
+      "title": "Large Language Models Must Be Taught to Know What They Don't Know",
+      "pdf_url": "https://arxiv.org/pdf/2406.08391v3",
+      "summary": "When using large language models (LLMs) in high-stakes applications, we need to know when we can trust their predictions. Some works argue that prompting high-performance LLMs is sufficient to produce calibrated uncertainties, while others introduce sampling methods that can be prohibitively expensive. In this work, we first argue that prompting on its own is insufficient to achieve good calibration and then show that fine-tuning on a small dataset of correct and incorrect answers can create an uncertainty estimate with good generalization and small computational overhead. We show that a thousand graded examples are sufficient to outperform baseline methods and that training through the features of a model is necessary for good performance and tractable for large open-source models when using LoRA. We also investigate the mechanisms that enable reliable LLM uncertainty estimation, finding that many models can be used as general-purpose uncertainty estimators, applicable not just to their own uncertainties but also the uncertainty of other models. Lastly, we show that uncertainty estimates inform human use of LLMs in human-AI collaborative settings through a user study.",
+      "published": "2024-06-12T16:41:31Z",
+      "comment": "NeurIPS 2024 Camera Ready",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Sanyam Kapoor",
+        "Nate Gruver",
+        "Manley Roberts",
+        "Katherine Collins",
+        "Arka Pal",
+        "Umang Bhatt",
+        "Adrian Weller",
+        "Samuel Dooley",
+        "Micah Goldblum",
+        "Andrew Gordon Wilson"
+      ]
+    },
+    {
+      "id": "2202.03629v7",
+      "title": "Survey of Hallucination in Natural Language Generation",
+      "pdf_url": "https://arxiv.org/pdf/2202.03629v7",
+      "summary": "Natural Language Generation (NLG) has improved exponentially in recent years thanks to the development of sequence-to-sequence deep learning technologies such as Transformer-based language models. This advancement has led to more fluent and coherent NLG, leading to improved development in downstream tasks such as abstractive summarization, dialogue generation and data-to-text generation. However, it is also apparent that deep learning based generation is prone to hallucinate unintended text, which degrades the system performance and fails to meet user expectations in many real-world scenarios. To address this issue, many studies have been presented in measuring and mitigating hallucinated texts, but these have never been reviewed in a comprehensive manner before. In this survey, we thus provide a broad overview of the research progress and challenges in the hallucination problem in NLG. The survey is organized into two parts: (1) a general overview of metrics, mitigation methods, and future directions; (2) an overview of task-specific research progress on hallucinations in the following downstream tasks, namely abstractive summarization, dialogue generation, generative question answering, data-to-text generation, machine translation, and visual-language generation; and (3) hallucinations in large language models (LLMs). This survey serves to facilitate collaborative efforts among researchers in tackling the challenge of hallucinated texts in NLG.",
+      "published": "2022-02-08T03:55:01Z",
+      "primary_category": "cs.CL",
+      "journal_ref": "ACM Computing Surveys (2022)",
+      "doi": "10.1145/3571730",
+      "authors": [
+        "Ziwei Ji",
+        "Nayeon Lee",
+        "Rita Frieske",
+        "Tiezheng Yu",
+        "Dan Su",
+        "Yan Xu",
+        "Etsuko Ishii",
+        "Yejin Bang",
+        "Delong Chen",
+        "Wenliang Dai",
+        "Ho Shu Chan",
+        "Andrea Madotto",
+        "Pascale Fung"
+      ]
+    },
+    {
+      "id": "2401.13275v2",
+      "title": "Can AI Assistants Know What They Don't Know?",
+      "pdf_url": "https://arxiv.org/pdf/2401.13275v2",
+      "summary": "Recently, AI assistants based on large language models (LLMs) show surprising performance in many tasks, such as dialogue, solving math problems, writing code, and using tools. Although LLMs possess intensive world knowledge, they still make factual errors when facing some knowledge intensive tasks, like open-domain question answering. These untruthful responses from the AI assistant may cause significant risks in practical applications. We believe that an AI assistant's refusal to answer questions it does not know is a crucial method for reducing hallucinations and making the assistant truthful. Therefore, in this paper, we ask the question \"Can AI assistants know what they don't know and express them through natural language?\" To answer this question, we construct a model-specific \"I don't know\" (Idk) dataset for an assistant, which contains its known and unknown questions, based on existing open-domain question answering datasets. Then we align the assistant with its corresponding Idk dataset and observe whether it can refuse to answer its unknown questions after alignment. Experimental results show that after alignment with Idk datasets, the assistant can refuse to answer most its unknown questions. For questions they attempt to answer, the accuracy is significantly higher than before the alignment.",
+      "published": "2024-01-24T07:34:55Z",
+      "comment": "Work in progress",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Qinyuan Cheng",
+        "Tianxiang Sun",
+        "Xiangyang Liu",
+        "Wenwei Zhang",
+        "Zhangyue Yin",
+        "Shimin Li",
+        "Linyang Li",
+        "Zhengfu He",
+        "Kai Chen",
+        "Xipeng Qiu"
+      ]
+    },
+    {
+      "id": "2401.01301v2",
+      "title": "Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2401.01301v2",
+      "summary": "Do large language models (LLMs) know the law? These models are increasingly being used to augment legal practice, education, and research, yet their revolutionary potential is threatened by the presence of hallucinations -- textual output that is not consistent with legal facts. We present the first systematic evidence of these hallucinations, documenting LLMs' varying performance across jurisdictions, courts, time periods, and cases. Our work makes four key contributions. First, we develop a typology of legal hallucinations, providing a conceptual framework for future research in this area. Second, we find that legal hallucinations are alarmingly prevalent, occurring between 58% of the time with ChatGPT 4 and 88% with Llama 2, when these models are asked specific, verifiable questions about random federal court cases. Third, we illustrate that LLMs often fail to correct a user's incorrect legal assumptions in a contra-factual question setup. Fourth, we provide evidence that LLMs cannot always predict, or do not always know, when they are producing legal hallucinations. Taken together, our findings caution against the rapid and unsupervised integration of popular LLMs into legal tasks. Even experienced lawyers must remain wary of legal hallucinations, and the risks are highest for those who stand to benefit from LLMs the most -- pro se litigants or those without access to traditional legal resources.",
+      "published": "2024-01-02T17:28:06Z",
+      "primary_category": "cs.CL",
+      "journal_ref": "Journal of Legal Analysis 16, no. 1 (2024): 64-93",
+      "doi": "10.1093/jla/laae003",
+      "authors": [
+        "Matthew Dahl",
+        "Varun Magesh",
+        "Mirac Suzgun",
+        "Daniel E. Ho"
+      ]
+    },
+    {
+      "id": "2502.14302v1",
+      "title": "MedHallu: A Comprehensive Benchmark for Detecting Medical Hallucinations in Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2502.14302v1",
+      "summary": "Advancements in Large Language Models (LLMs) and their increasing use in medical question-answering necessitate rigorous evaluation of their reliability. A critical challenge lies in hallucination, where models generate plausible yet factually incorrect outputs. In the medical domain, this poses serious risks to patient safety and clinical decision-making. To address this, we introduce MedHallu, the first benchmark specifically designed for medical hallucination detection. MedHallu comprises 10,000 high-quality question-answer pairs derived from PubMedQA, with hallucinated answers systematically generated through a controlled pipeline. Our experiments show that state-of-the-art LLMs, including GPT-4o, Llama-3.1, and the medically fine-tuned UltraMedical, struggle with this binary hallucination detection task, with the best model achieving an F1 score as low as 0.625 for detecting \"hard\" category hallucinations. Using bidirectional entailment clustering, we show that harder-to-detect hallucinations are semantically closer to ground truth. Through experiments, we also show incorporating domain-specific knowledge and introducing a \"not sure\" category as one of the answer categories improves the precision and F1 scores by up to 38% relative to baselines.",
+      "published": "2025-02-20T06:33:23Z",
+      "comment": "Code and dataset are available at https://medhallu.github.io/",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Shrey Pandit",
+        "Jiawei Xu",
+        "Junyuan Hong",
+        "Zhangyang Wang",
+        "Tianlong Chen",
+        "Kaidi Xu",
+        "Ying Ding"
+      ]
+    }
+  ]
+}

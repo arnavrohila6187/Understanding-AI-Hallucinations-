@@ -1,0 +1,25 @@
+# Local Python virtual environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large downloaded HuggingFace model weights (re-downloadable via HuggingFace Hub)
+experiment/models/
+
+# Third-party downloaded PDFs and conference template zip/extracts
+SOURCES/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+
+# Full extracted texts from third-party arXiv PDFs and zip bundles
+notes/extracted_papers/
+*.zip

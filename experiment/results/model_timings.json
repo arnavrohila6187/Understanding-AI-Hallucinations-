@@ -1,0 +1,23 @@
+[
+  {
+    "model_short": "Qwen2.5-1.5B",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "load_sec": 6.2,
+    "inference_sec": 178.19,
+    "peak_vram_mb": 2967.3
+  },
+  {
+    "model_short": "SmolLM2-1.7B",
+    "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "load_sec": 3.66,
+    "inference_sec": 78.51,
+    "peak_vram_mb": 3339.5
+  },
+  {
+    "model_short": "OLMo2-1B",
+    "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+    "load_sec": 3.42,
+    "inference_sec": 97.61,
+    "peak_vram_mb": 2898.9
+  }
+]
