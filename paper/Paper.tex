@@ -49,7 +49,7 @@ Generative AI and large language models (LLMs) are entering healthcare, educatio
 
 Large language models (LLMs) have evolved from task-specific natural language processing (NLP) pipelines into general-purpose assistants across healthcare, education, law, and academic research \cite{huang2025survey,adel2025synthesise}. Despite producing fluent and coherent prose, LLMs suffer from a persistent reliability failure termed \emph{hallucination}: generating plausible statements that contradict world facts, user directives, or source context \cite{ji2023survey,huang2025survey}. Because errors are masked by authoritative tone, hallucinations complicate verification in high-stakes workflows \cite{asgari2025clinical,dahl2024legal}.
 
-Early commentary treated hallucinations as temporary defects likely to vanish with larger scale \cite{xu2024hallucination,kalai2025why}. Recent 2023--2025 research refutes that optimism. Learning-theoretic proofs establish that computable models cannot eliminate errors across arbitrary functions \cite{xu2024hallucination}, while statistical analyses link hallucinations to cross-entropy pretraining and binary benchmark grading that penalizes saying ``I don't know'' \cite{kalai2024calibrated,kalai2025why}. Mechanistic studies further expose sparse pre-trained over-compliance circuits (\emph{H-Neurons}) that persist past alignment \cite{gao2025hneurons}, and evaluations of reasoning models show that chain-of-thought (CoT) scaling can reduce abstention recall \cite{kirichenko2025abstentionbench,yao2025are}.
+Early commentary often treated hallucinations as a temporary scaling defect \cite{xu2024hallucination,kalai2025why}. Work published between 2023 and 2025 challenges that view. Xu et al.\ \cite{xu2024hallucination} prove via computability bounds that finite-data LLMs cannot avoid errors on arbitrary functions, and Kalai et al.\ \cite{kalai2024calibrated,kalai2025why} trace persistent guessing to cross-entropy pretraining and benchmarks that give zero credit for saying ``I don't know.'' At the circuit and reasoning levels, sparse over-compliance neurons (\emph{H-Neurons}) persist past alignment \cite{gao2025hneurons}, while chain-of-thought (CoT) fine-tuning lowers abstention recall \cite{kirichenko2025abstentionbench,yao2025are}.
 
 The rest of this paper is organized as follows: Sections~\ref{sec:def}--\ref{sec:types} cover definitions, lifecycle causes, and taxonomies; Sections~\ref{sec:impacts} and~\ref{sec:det_mit} review domain impacts, detection, and mitigation; Section~\ref{sec:exp} reports our 3-model empirical benchmark; and Sections~\ref{sec:challenges}--\ref{sec:con} address open challenges, limitations, and conclusions.
 
@@ -273,7 +273,14 @@ Manual line-by-line inspection reveals four instructive failure patterns that ex
 
 \subsection{Open Research Challenges}\label{sec:open_challenges}
 
-Five open challenges govern future hallucination research: (1) \emph{delineating parametric knowledge boundaries}, bridging latent internal truth representations and surface decoding across distribution shifts \cite{orgad2025knowmore,huang2025survey}; (2) \emph{resolving the reasoning--abstention paradox}, ensuring verifiable-reward RL does not penalize calibrated uncertainty \cite{kirichenko2025abstentionbench,yao2025are}; (3) \emph{surgical mechanistic control}, balancing sparse H-Neuron suppression against helpfulness \cite{gao2025hneurons,li2023iti}; (4) \emph{protecting RAG against synthetic web pollution}, via provenance-aware indexing \cite{huang2025survey}; and (5) \emph{benchmark and equity reform}, embedding explicit confidence thresholds across multilingual and multimodal evaluations \cite{kalai2025why,wen2025knowlimits,bai2024hallucination}.
+Five open challenges stand out for future research:
+\begin{itemize}
+    \item \textbf{Parametric knowledge boundaries:} Mapping latent internal truth states to surface decoding under distribution shifts \cite{orgad2025knowmore,huang2025survey}.
+    \item \textbf{Reasoning--abstention trade-off:} Ensuring verifiable-reward RL does not penalize calibrated uncertainty \cite{kirichenko2025abstentionbench,yao2025are}.
+    \item \textbf{Surgical mechanistic control:} Suppressing sparse H-Neurons without degrading general helpfulness \cite{gao2025hneurons,li2023iti}.
+    \item \textbf{Synthetic web pollution in RAG:} Building provenance-aware indexes resilient to LLM-generated web content \cite{huang2025survey}.
+    \item \textbf{Benchmark and equity reform:} Embedding confidence thresholds across multilingual and multimodal evaluations \cite{kalai2025why,wen2025knowlimits,bai2024hallucination}.
+\end{itemize}
 
 \subsection{Study Limitations}\label{sec:limitations}
 
