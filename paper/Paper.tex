@@ -88,11 +88,11 @@ Errors accumulate across training math, web data, alignment tuning, and inferenc
 
 \subsection{Statistical Inevitability and Evaluation Incentives}\label{sec:causes_stat}
 
-Xu et al.\ \cite{xu2024hallucination} showed via diagonalization that finite-data LLMs cannot realize every computable function, making occasional error unavoidable. Statistically, Kalai and Vempala \cite{kalai2024calibrated} derived a Good--Turing lower bound tying rare-fact hallucinations to singleton counts in pretraining. Kalai et al.\ \cite{kalai2025why} cast pretraining failures as binary \emph{Is-It-Valid} errors and explain guessing via exam scoring: for target confidence $t \in [0, 1)$, giving $+1$ if correct, $0$ for ``I don't know'', and $-t/(1-t)$ if wrong yields expected score
+Xu et al.\ \cite{xu2024hallucination} prove (via diagonalisation) that given finite data no model can compute every computable function and therefore will make mistakes. Kalai and Vempala \cite{kalai2024calibrated}, thinking statistically, prove that a lower bound on the rare-fact hallucination rate scales with a Good--Turing count of singletons in the training set. Kalai et al.\ \cite{kalai2025why} go on to link rates of hallucination in generation with binary \emph{Is-It-Valid} mistakes and (thereby) to taking exams. That is, if you are taking an exam and adopt a threshold confidence $t \in [0, 1)$, giving yourself $+1$ for a correct answer, $-t/(1-t)$ for making a mistake, and $0$ for writing ``I don't know'', then given that you answer correctly with probability $q$ you expect to score
 \begin{equation}\label{eq:abstention_threshold}
 \mathbb{E}[\mathrm{score}] = q - \frac{t}{1-t}(1-q),
 \end{equation}
-at correctness probability $q$, so guessing wins whenever $q > t$. Binary benchmarks fix $t=0$ (no error penalty), mathematically paying models to guess on any $q > 0$ \cite{kalai2025why}.
+and so you will answer only if $q > t$. As is standard for binary classification benchmarks, $t = 0$ (so the penalty for making a mistake is zero), and a model will therefore write down any answer that has $q > 0$ \cite{kalai2025why}.
 
 \subsection{Pretraining Data Defects and Knowledge Boundaries}\label{sec:causes_data}
 
