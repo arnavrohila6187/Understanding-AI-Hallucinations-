@@ -67,13 +67,13 @@ Definitions are given in Section~\ref{sec:def}, the drivers in the lifecycle in 
 
 \section{Definitions and Conceptual Scope}\label{sec:def}
 
-Adapted from clinical psychology, hallucination in text generation first meant output unfaithful to a source input \cite{ji2023survey}. Now it denotes any plausible LLM statement that is wrong, fabricated, or unverifiable \cite{huang2025survey}. Three distinctions clarify what counts:
+Originally used in clinical psychology, the term hallucination has been applied to text produced by a model which deviates from the input \cite{ji2023survey}. We broaden this definition to cover any unsupported statement that an LLM might make---including statements that may well be true, but which the model cannot justify \cite{huang2025survey}. To aid this understanding we set out below some cases:
 \begin{itemize}
-    \item \textbf{Intentional Fiction:} Stories depart from reality on purpose; hallucinations arise only when factual truth or source fidelity is required \cite{huang2025survey}.
-    \item \textbf{Confabulation:} NIST AI 600-1 \cite{nist2024ai6001} terms the hazard \emph{confabulation} (confident falsehoods that mislead readers), whereas Farquhar et al.\ \cite{farquhar2024semantic} narrow the word to erratic guesses diverging across resamples.
-    \item \textbf{Benign Compression:} Summaries drop details by design and become hallucinatory only when changing attributes, inventing links, or flipping facts \cite{ji2023survey,asgari2025clinical}.
+    \item \textbf{Intentional Fiction:} By definition a story may be fictional, but (as noted in \cite{huang2025survey}) outside that context output is expected to adhere to input and be factual.
+    \item \textbf{Confabulation:} NIST AI 600-1 \cite{nist2024ai6001} speaks of confabulation as confident falsehoods (which may therefore have particularly undesirable impact on users). Farquhar et al.\ \cite{farquhar2024semantic} refer to confabulation more narrowly to cover erratic model guesses that diverge across resamples.
+    \item \textbf{Benign Compression:} Summarization drops details by design (benign compression), and involves hallucination only if it alters properties of the summarized items, creates spurious connections between them, or flips facts \cite{ji2023survey,asgari2025clinical}.
 \end{itemize}
-Autoregressive models hold no intent to deceive; they predict likely next tokens without an internal fact checker \cite{huang2025survey,kalai2025why}.
+Autoregressive language models generate tokens one at a time, and have no mechanism to `check' facts as each is produced \cite{huang2025survey,kalai2025why}.
 
 \section{Root Causes Across the AI Lifecycle}\label{sec:causes}
 
