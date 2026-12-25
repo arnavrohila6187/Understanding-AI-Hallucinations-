@@ -104,7 +104,7 @@ To what extent do aligned models still speculate on unseen inputs? Gekhman et al
 
 \subsection{Decoding Dynamics and Reasoning-Model Failures}\label{sec:causes_inf}
 
-At decoding time, an early bad token pulls subsequent tokens off course via \emph{exposure bias} \cite{huang2025survey}. High temperature, the \emph{softmax bottleneck}, and mid-context attention drops (``lost-in-the-middle'') push error rates higher \cite{huang2025survey}. Reasoning models add \emph{Flaw Repetition} and \emph{Think--Answer Mismatch} \cite{yao2025are}, and Kirichenko et al.\ \cite{kirichenko2025abstentionbench} found reasoning tuning cuts abstention recall by 24\% on average.
+In decoding, a single incorrect token can lead to a cascade of subsequent errors due to \emph{exposure bias} \cite{huang2025survey}. High temperature, the \emph{softmax bottleneck}, and mid-context attention drops (``lost-in-the-middle'') have also been identified as sources of erroneous tokens in the decoding process \cite{huang2025survey}. Reasoning models are subject to both \emph{Flaw Repetition} and a discrepancy between the reasoning and answer steps (\emph{Think--Answer Mismatch}) \cite{yao2025are}. Reasoning tuning \cite{kirichenko2025abstentionbench} decreased abstention recall by 24\% on average.
 
 \section{Taxonomy and Types of AI Hallucinations}\label{sec:types}
 
