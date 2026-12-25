@@ -287,9 +287,6 @@ Both the review and the benchmark have important limitations. For the review, al
 
 Recent theory and empirical audits point to the same root picture: LLM hallucinations arise from next-token prediction, gaps in pretraining coverage, sycophantic alignment, and binary benchmarks that reward guessing over admitting uncertainty \cite{kalai2025why,huang2025survey}. In healthcare and education, where errors appear as invented clinical trials, unsafe drug rationales, or fake DOIs, no single fix suffices; systems need retrieved evidence, claim-level verification, internal-state checks, and explicit confidence thresholds \cite{asgari2025clinical,adel2025synthesise}. Our pre-registered benchmark on three 1.48B--1.71B open-weight models shows that an abstention prompt can cut hallucinations cleanly in a receptive model like SmolLM2-1.7B (44.0\% to 30.0\%, $p = 0.0156$) without causing false refusals, yet still misses dual-premise traps and can push another model (Qwen2.5-1.5B, 32.0\% to 36.0\%) into verbose side-fabrications. Reducing real-world failures therefore calls for pairing verifiable sources with models explicitly trained to withhold answers when evidence is missing.
 
-\subsubsection*{AI Usage Disclosure}
-To meet CML~2027 transparency guidelines, AI-assisted coding and writing tools were used only for experiment orchestration scripts, statistical plotting helpers, and LaTeX formatting and copy-editing. The authors remain solely responsible for all scholarly content, including protocol design, manual auditing of all 300 model outputs, verification of every statistic and primary citation, and the final text.
-
 \bibliographystyle{splncs04}
 \bibliography{ref}
 
