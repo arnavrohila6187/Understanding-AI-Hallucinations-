@@ -9,6 +9,8 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{url}
 \usepackage{helvet}
 \usepackage{courier}
@@ -23,17 +25,18 @@
 \usepackage{enumitem}
 \def\UrlFont{\rmfamily}
 
-\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
-\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
-\setlength{\intextsep}{6pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{3pt}
-\setlength{\belowcaptionskip}{2pt}
+\setlist{topsep=1pt,itemsep=0.5pt,parsep=0pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
 
 \let\svthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
   \svthebibliography{#1}%
-  \footnotesize%
-  \setlength{\itemsep}{1pt}%
+  \scriptsize%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
   \setlength{\parskip}{0pt}%
 }
 
@@ -81,7 +84,7 @@ Errors accumulate across training math, web data, alignment tuning, and inferenc
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{Figures/fig1_lifecycle.pdf}
+    \includegraphics[width=0.88\textwidth]{Figures/fig1_lifecycle.pdf}
     \caption{Lifecycle drivers of hallucinations across pretraining, alignment, and inference mapped to defenses.}
     \label{fig:lifecycle}
 \end{figure}
@@ -189,8 +192,8 @@ Section~\ref{sec:exp} considers prompt-based abstention for models $<$2B.
 \caption{Comparison of representative detection and mitigation methods.}
 \label{tab:comparison}
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Method} & \textbf{Role} & \textbf{Core Mechanism} & \textbf{Access \& Cost} & \textbf{Primary Limitation} \\
 \midrule
@@ -253,15 +256,15 @@ OLMo2-1B & \texttt{Abst.} & 50.0 [36.6, 63.4] & 72.0 & 28.0 (6/1) & 72.0 & 41.9 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.80\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
+\includegraphics[width=0.78\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
 \caption{Abstention prompt shifts: (a) overall hallucination rates across 50 prompts; (b) trap refusal rates vs.\ 0.0\% answerable over-abstention.}
 \label{fig:calibration}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.80\textwidth]{Figures/fig3_category_heatmap.pdf}
-\caption{Hallucination rates (\%) by category, highlighting domain variance and Qwen2.5-1.5B's Healthcare (\texttt{C}) drop under \texttt{Abst.}.}
+\includegraphics[width=0.82\textwidth]{Figures/fig3_category_heatmap.pdf}
+\caption{Hallucination rates (\%) by category, highlighting domain variance and Qwen2.5-1.5B's Healthcare (\texttt{C}) drop under \texttt{Abst.}}
 \label{fig:heatmap}
 \end{figure}
 
