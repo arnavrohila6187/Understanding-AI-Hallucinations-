@@ -24,14 +24,15 @@
 \usepackage{enumitem}
 \def\UrlFont{\rmfamily}
 
-\setlist{topsep=1pt,itemsep=0.5pt,parsep=0pt}
-\setlength{\floatsep}{4pt plus 1pt minus 1pt}
-\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
-\setlength{\intextsep}{5pt plus 1pt minus 1pt}
-\setlength{\abovecaptionskip}{2pt}
+\linespread{0.93}
+\setlist{topsep=0pt,itemsep=0pt,parsep=0pt}
+\setlength{\floatsep}{2pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{3pt plus 1pt minus 1pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1pt}
 \setlength{\belowcaptionskip}{1pt}
-\setlength{\abovedisplayskip}{4pt}
-\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
 
 \let\svthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
@@ -86,7 +87,7 @@ Errors accumulate across training math, web data, alignment tuning, and inferenc
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.82\textwidth]{Figures/fig1_lifecycle.pdf}
+    \includegraphics[width=0.76\textwidth]{Figures/fig1_lifecycle.pdf}
     \caption{Lifecycle drivers of hallucinations across pretraining, alignment, and inference mapped to defenses.}
     \label{fig:lifecycle}
 \end{figure}
@@ -258,14 +259,14 @@ OLMo2-1B & \texttt{Abst.} & 50.0 [36.6, 63.4] & 72.0 & 28.0 (6/1) & 72.0 & 41.9 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.74\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
+\includegraphics[width=0.68\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
 \caption{Abstention prompt shifts: (a) overall hallucination rates across 50 prompts; (b) trap refusal rates vs.\ 0.0\% answerable over-abstention.}
 \label{fig:calibration}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{Figures/fig3_category_heatmap.pdf}
+\includegraphics[width=0.72\textwidth]{Figures/fig3_category_heatmap.pdf}
 \caption{Hallucination rates (\%) by category, highlighting domain variance and Qwen2.5-1.5B's Healthcare (\texttt{C}) drop under \texttt{Abst.}}
 \label{fig:heatmap}
 \end{figure}
