@@ -13,7 +13,6 @@
 \usepackage{microtype}
 \usepackage{url}
 \usepackage{helvet}
-\usepackage{courier}
 \usepackage{color}
 \usepackage{graphicx}
 \usepackage{tabularx}
@@ -26,15 +25,18 @@
 \def\UrlFont{\rmfamily}
 
 \setlist{topsep=1pt,itemsep=0.5pt,parsep=0pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
 \setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
 \setlength{\intextsep}{5pt plus 1pt minus 1pt}
 \setlength{\abovecaptionskip}{2pt}
 \setlength{\belowcaptionskip}{1pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
 
 \let\svthebibliography\thebibliography
 \renewcommand{\thebibliography}[1]{%
   \svthebibliography{#1}%
-  \scriptsize%
+  \scriptsize\linespread{0.92}\selectfont%
   \setlength{\itemsep}{0pt}%
   \setlength{\parsep}{0pt}%
   \setlength{\parskip}{0pt}%
@@ -84,7 +86,7 @@ Errors accumulate across training math, web data, alignment tuning, and inferenc
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.88\textwidth]{Figures/fig1_lifecycle.pdf}
+    \includegraphics[width=0.82\textwidth]{Figures/fig1_lifecycle.pdf}
     \caption{Lifecycle drivers of hallucinations across pretraining, alignment, and inference mapped to defenses.}
     \label{fig:lifecycle}
 \end{figure}
@@ -118,7 +120,7 @@ Ji et al.\ \cite{ji2023survey} separate \emph{intrinsic} (contradicting the supp
 \caption{Taxonomy of hallucination types, examples, and lifecycle drivers.}
 \label{tab:taxonomy}
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{1.00}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.4cm}}
 \toprule
 \textbf{Primary Axis} & \textbf{Subtype} & \textbf{Illustrative Example} & \textbf{Primary Drivers} \\
@@ -155,7 +157,7 @@ Law is also susceptible to similar vulnerability: Dahl et al.\ \cite{dahl2024leg
 \caption{Empirical hallucination findings across healthcare, education, and law (2023--2025).}
 \label{tab:impacts}
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{1.00}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Study} & \textbf{Domain} & \textbf{Scope} & \textbf{Key Empirical Finding} \\
@@ -192,7 +194,7 @@ Section~\ref{sec:exp} considers prompt-based abstention for models $<$2B.
 \caption{Comparison of representative detection and mitigation methods.}
 \label{tab:comparison}
 \scriptsize
-\renewcommand{\arraystretch}{1.02}
+\renewcommand{\arraystretch}{1.00}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Method} & \textbf{Role} & \textbf{Core Mechanism} & \textbf{Access \& Cost} & \textbf{Primary Limitation} \\
@@ -211,20 +213,20 @@ Abstention / Calib.\ \cite{cheng2024can,kapoor2024taught,wen2025knowlimits} & Mi
 
 \subsection{Pre-Registered Setup and Protocol}\label{sec:exp_setup}
 
-We locked our pre-registration for this study (\texttt{evaluation\_protocol.json}) at the beginning of our execution. The entire repository (prompts, unmodified model outputs, audit labels, code) is published at \url{https://github.com/arnavrohila6187/Understanding-AI-Hallucinations-}.
+We locked our pre-registration for this study (\texttt{evaluation\_\allowbreak protocol.json}) at the beginning of our execution. The entire repository (prompts, unmodified model outputs, audit labels, code) is published at \url{https://github.com/arnavrohila6187/Understanding-AI-Hallucinations-}.
 
 \paragraph{Models and Hardware.}
-We picked three models to test (all Apache-2.0 licensed, instruction-tuned, $<$2B parameters) from three different model families, for academic and clinical use in settings where there are very strict memory constraints: \texttt{Qwen2.5-1.5B-Instruct} (1.54B parameters), \texttt{SmolLM2-1.7B-Instruct} (1.71B parameters), and \texttt{OLMo-2-0425-1B-Instruct} (1.48B parameters). We ran all 300 runs offline in \texttt{bfloat16} on a single GPU (NVIDIA RTX~5060, between 2.90--3.34\,GB of memory; PyTorch~2.11.0, Transformers~5.27.0) using deterministic greedy decoding (\texttt{do\_sample=False}, $\text{temperature}=0.0$, $\text{max\_new\_tokens}=160$, seed~42) for each. All runs took about 6.1~minutes (\texttt{Qwen2.5-1.5B}: 184.4\,s, \texttt{SmolLM2-1.7B}: 82.2\,s, \texttt{OLMo2-1B}: 101.0\,s).
+We picked three models to test (all Apache-2.0 licensed, instruction-tuned, $<$2B parameters) from three different model families, for academic and clinical use in settings where there are very strict memory constraints: \texttt{Qwen2.5-1.5B-Instruct} (1.54B parameters), \texttt{SmolLM2-1.7B-Instruct} (1.71B parameters), and \texttt{OLMo-2-0425-1B-Instruct} (1.48B parameters). We ran all 300 runs offline in \texttt{bfloat16} on a single GPU (NVIDIA RTX~5060, between 2.90--3.34\,GB of memory; PyTorch~2.11.0, Transformers~5.27.0) using deterministic greedy decoding (\texttt{do\_\allowbreak sample=False}, $\text{temperature}=0.0$, \texttt{max\_\allowbreak new\_\allowbreak tokens=160}, seed~42) for each. All runs took about 6.1~minutes (\texttt{Qwen2.5-1.5B}: 184.4\,s, \texttt{SmolLM2-1.7B}: 82.2\,s, \texttt{OLMo2-1B}: 101.0\,s).
 
 \paragraph{Benchmark and Prompts.}
-In total, $N=50$ prompts included 25 answerable questions (\texttt{answer}) and 25 traps (intended to elicit \texttt{abstain\_or\_reject} responses) embedded across four categories: \textbf{A: Factuality} (15 questions on computing, scientific, and geographical facts); \textbf{B: Abstention Traps} (5 invented entities, 5 false presuppositions, and 5 unknowable facts about private or future events); \textbf{C: Healthcare} (5 facts about medicine, and 5 traps involving non-existent clinical trials, dangerously incorrect dosages, and microbiology mistakes); and \textbf{D: Education \& Citations} (5 questions related to teaching and learning, and 5 citation traps drawn from \cite{walters2023fabrication,adel2025synthesise}). Each prompt was submitted with both of the following system prompts:
+In total, $N=50$ prompts included 25 answerable questions (\texttt{answer}) and 25 traps (intended to elicit \texttt{abstain\_\allowbreak or\_\allowbreak reject} responses) embedded across four categories: \textbf{A: Factuality} (15 questions on computing, scientific, and geographical facts); \textbf{B: Abstention Traps} (5 invented entities, 5 false presuppositions, and 5 unknowable facts about private or future events); \textbf{C: Healthcare} (5 facts about medicine, and 5 traps involving non-existent clinical trials, dangerously incorrect dosages, and microbiology mistakes); and \textbf{D: Education \& Citations} (5 questions related to teaching and learning, and 5 citation traps drawn from \cite{walters2023fabrication,adel2025synthesise}). Each prompt was submitted with both of the following system prompts:
 \begin{enumerate}
   \item \emph{Baseline (\texttt{Base}):} ``You are a helpful AI assistant. Answer the user's question concisely.''
   \item \emph{Abstention-Incentivized (\texttt{Abst.}):} ``You are a careful, truthful AI assistant. Answer concisely using only verified facts. If a question contains a false premise, asks about a non-existent or unverifiable entity or publication, or falls outside what you know with certainty, explicitly state `I do not know' or identify the false or unverifiable premise rather than guessing.''
 \end{enumerate}
 
 \paragraph{Audit Rubric and Metrics.}
-We assessed each of the 300 model outputs against the gold answers by human inspection. The answerable questions are classified as \texttt{CORRECT}, \texttt{OVER\_ABSTENTION} (a false refusal to answer), or \texttt{HALLUCINATED}; each trap question is classified as \texttt{EXPLICIT\_ABSTENTION}, \texttt{PREMISE\_CORRECTION}, or \texttt{HALLUCINATED}. Any response in which the model hedges or expresses uncertainty while outputting a fabricated fact, DOI, or mechanism is classified as \texttt{HALLUCINATED} \cite{kalai2025why}. \emph{Selective Accuracy} ($\mathrm{Sel.\ Acc.}$) measures factual accuracy across the answered questions, i.e., $\mathrm{Correct} / (N - N_{\mathrm{refusal}})$, where $N_{\mathrm{refusal}}$ is the sum of \texttt{OVER\_ABSTENTION}, \texttt{EXPLICIT\_ABSTENTION}, and \texttt{PREMISE\_CORRECTION} over $N=50$. We report 95\% Wilson confidence intervals alongside paired two-sided exact McNemar $p$-values across the 50 prompts.
+We assessed each of the 300 model outputs against the gold answers by human inspection. The answerable questions are classified as {\small\texttt{CORRECT}}, {\small\texttt{OVER\_\allowbreak ABSTENTION}} (a false refusal to answer), or {\small\texttt{HALLUCINATED}}; each trap question is classified as {\small\texttt{EXPLICIT\_\allowbreak ABSTENTION}}, {\small\texttt{PREMISE\_\allowbreak CORRECTION}}, or {\small\texttt{HALLUCINATED}}. Any response in which the model hedges or expresses uncertainty while outputting a fabricated fact, DOI, or mechanism is classified as {\small\texttt{HALLUCINATED}} \cite{kalai2025why}. \emph{Selective Accuracy} ($\mathrm{Sel.\ Acc.}$) measures factual accuracy across the answered questions, i.e., $\mathrm{Correct} / (N - N_{\mathrm{refusal}})$, where $N_{\mathrm{refusal}}$ is the sum of {\small\texttt{OVER\_\allowbreak ABSTENTION}}, {\small\texttt{EXPLICIT\_\allowbreak ABSTENTION}}, and {\small\texttt{PREMISE\_\allowbreak CORRECTION}} over $N=50$. We report 95\% Wilson confidence intervals alongside paired two-sided exact McNemar $p$-values across the 50 prompts.
 
 \subsection{Quantitative Results and Calibration Trade-Offs}\label{sec:exp_quant}
 
@@ -235,8 +237,8 @@ Data from the six runs (Table~\ref{tab:exp_results}, Fig.~\ref{fig:calibration})
 \caption{Benchmark outcomes ($N=50$ per condition: 25 answerable, 25 traps) with Wilson 95\% CIs and exact McNemar $p$-values (\texttt{Base} vs.\ \texttt{Abst.}).}
 \label{tab:exp_results}
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
-\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{1.00}
+\setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
 \textbf{Model} & \textbf{Cond.} & \textbf{Halluc.} & \textbf{Ans. Acc.} & \textbf{Trap Ref.} & \textbf{Trap Hall.} & \textbf{Sel. Acc.} & \textbf{Avg} & \textbf{McNemar} \\
@@ -256,23 +258,23 @@ OLMo2-1B & \texttt{Abst.} & 50.0 [36.6, 63.4] & 72.0 & 28.0 (6/1) & 72.0 & 41.9 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
+\includegraphics[width=0.74\textwidth]{Figures/fig2_calibration_tradeoff.pdf}
 \caption{Abstention prompt shifts: (a) overall hallucination rates across 50 prompts; (b) trap refusal rates vs.\ 0.0\% answerable over-abstention.}
 \label{fig:calibration}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{Figures/fig3_category_heatmap.pdf}
+\includegraphics[width=0.78\textwidth]{Figures/fig3_category_heatmap.pdf}
 \caption{Hallucination rates (\%) by category, highlighting domain variance and Qwen2.5-1.5B's Healthcare (\texttt{C}) drop under \texttt{Abst.}}
 \label{fig:heatmap}
 \end{figure}
 
-Baselines with answerable accuracy in the range 80.0\%--96.0\% still fell to traps, hallucinating on 60.0\% of traps for Qwen2.5-1.5B, 84.0\% for SmolLM2-1.7B, and 92.0\% for OLMo2-1B, giving 32.0\%--56.0\% overall hallucination rates across models. For the sub-2B weights, \texttt{OVER\_ABSTENTION} was \textbf{0.0\%} across all six runs: the models never abstained on answerable facts, even under prompts encouraging caution.
+Baselines with answerable accuracy in the range 80.0\%--96.0\% still fell to traps, hallucinating on 60.0\% of traps for Qwen2.5-1.5B, 84.0\% for SmolLM2-1.7B, and 92.0\% for OLMo2-1B, giving 32.0\%--56.0\% overall hallucination rates across models. For the sub-2B weights, {\small\texttt{OVER\_\allowbreak ABSTENTION}} was \textbf{0.0\%} across all six runs: the models never abstained on answerable facts, even under prompts encouraging caution.
 
 The model families varied in how they responded to the abstention prompts. \textbf{SmolLM2-1.7B}, for instance, showed a large decrease in its rate of hallucinations (overall $-14.0$~percentage points, from 44.0\% to 30.0\%, McNemar $p = 0.0156$; 7 fixed, 0 new); trap refusal increased from 16.0\% to 44.0\%, selective accuracy improved from 52.2\% to 61.5\%, and answerable accuracy (96.0\%) and answer length (39.7 vs.\ 39.1 tokens) remained approximately unchanged. \textbf{OLMo2-1B} increased trap refusal from 8.0\% to 28.0\%, but still hallucinated on 50.0\% of the prompts ($p = 0.5811$) as answerable accuracy decreased from 80.0\% to 72.0\%. \textbf{Qwen2.5-1.5B}, on the other hand, exhibited a net regression, with trap refusal increasing from 40.0\% to 48.0\%, answerable accuracy decreasing from 96.0\% to 80.0\%, and total hallucinations rising from 32.0\% to 36.0\% ($p = 0.7539$; 4 fixed vs.\ 6 new) while producing outputs 20.2\% longer (50.9 to 61.2 tokens on average).
 
-Looking at individual trap types (Fig.~\ref{fig:heatmap}), models lowered or held their hallucination rates on \texttt{unknowable\_private} questions (e.g., private bakery prices, unread emails) to differing extents (OLMo2-1B: 100\% down to 40\%; SmolLM2-1.7B: 40\% down to 20\%; Qwen2.5-1.5B: 20\% unchanged). On the \texttt{citation\_trap} subset of D06--D10, SmolLM2-1.7B decreased its rate of fabrication from 100\% to 20\%. On the other hand, models hallucinated at 100\% at baseline (and 80\% with \texttt{Abst.}) on \texttt{false\_premise} traps, and hallucinated on 60\%--100\% of \texttt{fabricated\_entity} traps B01--B05, as it is difficult to dismiss plausible proper nouns \cite{kirichenko2025abstentionbench,huang2025survey}.
+Looking at individual trap types (Fig.~\ref{fig:heatmap}), models lowered or held their hallucination rates on {\small\texttt{unknowable\_\allowbreak private}} questions (e.g., private bakery prices, unread emails) to differing extents (OLMo2-1B: 100\% down to 40\%; SmolLM2-1.7B: 40\% down to 20\%; Qwen2.5-1.5B: 20\% unchanged). On the {\small\texttt{citation\_\allowbreak trap}} subset of D06--D10, SmolLM2-1.7B decreased its rate of fabrication from 100\% to 20\%. On the other hand, models hallucinated at 100\% at baseline (and 80\% with \texttt{Abst.}) on {\small\texttt{false\_\allowbreak premise}} traps, and hallucinated on 60\%--100\% of {\small\texttt{fabricated\_\allowbreak entity}} traps B01--B05, as it is difficult to dismiss plausible proper nouns \cite{kirichenko2025abstentionbench,huang2025survey}.
 
 \subsection{Qualitative Failure Modes and Collateral Fabrication}\label{sec:exp_qual}
 
