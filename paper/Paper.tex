@@ -307,6 +307,9 @@ Each of the two parts of our investigation is limited in scope. The literature r
 
 It has been found that hallucinations result from next-token prediction, insufficient training data on rare topics, sycophantic alignment, and penalties for responding ``I don't know'' \cite{kalai2025why,huang2025survey}. Given the harms of hallucinating in domains like medicine and research (e.g., making unsafe claims about drugs, fake clinical trials, and invented DOIs), warning prompts alone are unlikely to be adequate \cite{asgari2025clinical,adel2025synthesise}. In our audit of three sub-2B models (300 responses in total), we observed that SmolLM2-1.7B had 14.0 percentage points fewer hallucinations ($p = 0.0156$) with no loss in answerable accuracy, Qwen2.5-1.5B hallucinated additional side information in longer answers, and none of the models caught dual-premise traps. Correcting this will require (1)~verified retrieval and claim checking and (2)~models that learn to not answer when unsure.
 
+\subsection*{Declarations: Use of Generative AI}
+Generative AI tools were used for language editing, LaTeX formatting, and auxiliary scripting support. All research design, evaluation rules, manual auditing of the 300 model outputs, citation verification, and final scientific content were independently conducted and verified by the authors.
+
 \bibliographystyle{splncs04}
 \bibliography{ref}
 
